@@ -20,6 +20,16 @@
 
 ---
 
+## 💡 Propuesta
+
+Alertas de vencimiento y productos sin rotación, con sugerencia de oferta.
+
+**Para:** Farmacias, minimarkets y distribuidoras · **Estado:** propuesta, aún sin construir
+
+📋 [Especificación](docs/SPEC.md) · 🗺️ [Plan de trabajo](docs/PLAN.md)
+
+> La especificación y el plan amplían las características y el roadmap de abajo. Las funciones compartidas entre varios dispositivos necesitarán un servidor.
+
 ## 🚀 Características
 
 - **Escáner de códigos** con la cámara para vender y reponer.
