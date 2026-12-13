@@ -1,318 +1,226 @@
-# Especificación del MVP — StockScan
+# Especificación — StockScan
 
 > Documento vivo. Si una decisión cambia, se actualiza acá primero y después en el código.
 
 ## 1. Resumen
 
-**Propuesta de valor:** Que el dueño de la tienda sepa cuánto stock tiene, qué se va a agotar y cuánto debería haber en caja al cerrar el día.
+**Propuesta de valor:** Alertas de vencimiento y productos sin rotación, con sugerencia de oferta.
 
-**Problema:** Las tiendas pequeñas llevan el inventario de memoria o en cuadernos; descubren que algo se agotó cuando el cliente lo pide y al cerrar la caja no cuadran las cuentas.
+**Cliente objetivo:** Farmacias, minimarkets y distribuidoras. **Usuario principal:** dueño o encargado.
 
-**Cómo se resuelve hoy:** Cuaderno, memoria del dueño y calculadora.
+**Problema (por validar con entrevistas):** hoy se resuelve con cuaderno, planillas o mensajes sueltos, y cuesta:
+- Registrar sin teclear.
+- Controlar cada ingreso por separado.
+- Actuar antes de perder mercadería.
+- Detectar plata inmovilizada.
+- Vender antes del vencimiento.
+- Demostrar que la app paga su costo.
 
-**Usuario objetivo:** Dueño o encargado de una tienda de barrio, kiosco o minimarket con 100 a 2000 productos.
+**Métricas de éxito**
+- Cargar un registro nuevo en menos de 1 minuto.
+- Encontrar un registro existente en menos de 10 segundos.
+- Al menos un cliente del piloto acepta pagar después de dos semanas de uso.
 
-**Métricas de éxito del MVP:**
+## 2. Alcance
 
-- Registrar una venta escaneando 3 productos en menos de 20 segundos.
-- Ver los productos bajo stock mínimo en una sola lista.
-- Cerrar la caja del día con diferencia calculada automáticamente.
+### Ya programado
+- Lista principal: ver registros y abrir uno.
+- Alta: cargar un registro nuevo con validación.
+- Detalle: ver el registro, sus movimientos y el total.
 
-## 2. Alcance del MVP
+### Incluido en la 1.0
+- Editar y borrar registros.
+- Escaneo de código de barras.
+- Lotes con fecha de vencimiento.
+- Alertas por días restantes.
+- Lista sin rotación.
+- Sugerencia de oferta.
+- Reporte de pérdidas evitadas.
+- Respaldo y restauración de la base.
 
-### Incluido
-
-- Escaneo de códigos con la cámara para vender y reponer productos.
-- Alertas de productos que están por agotarse.
-- Registro de ventas rápidas y de entradas de mercadería.
-- Cierre de caja diario con totales.
-- Catálogo de productos con costo, precio y categoría.
-- Exportación a CSV del inventario y de las ventas.
-
-### Fuera del MVP
-
-- Cuentas de usuario, inicio de sesión y multiusuario.
-- Servidor propio, nube o sincronización entre dispositivos.
-- Pagos en línea o pasarelas de cobro.
-- Publicación en App Store (iOS).
-- Cualquier servicio de pago o con costo recurrente.
+### Fuera de la 1.0
+- Facturación fiscal.
+- Cobros o pagos en línea dentro de la app.
+- Publicación en App Store.
+- Varios negocios en una misma instalación.
 
 ## 3. Reglas de negocio
 
-Reglas que el código **debe** cumplir. Cada una se cubre con pruebas automáticas cuando es lógica pura.
+### Generales
+- **RB-01** Ningún registro se guarda sin sus campos obligatorios.
+- **RB-02** Los montos son números mayores o iguales a cero, en bolivianos.
+- **RB-03** Las fechas se guardan en formato ISO y se muestran en formato local.
+- **RB-04** Toda acción que borra o anula pide confirmación.
+- **RB-05** Los totales y saldos se calculan desde los movimientos; no se escriben a mano.
 
-- **RN-01** El código de barras es único por producto; productos sin código se identifican por nombre.
-- **RN-02** El stock de un producto es la suma de sus movimientos: entradas y ajustes positivos suman, ventas y ajustes negativos restan.
-- **RN-03** Una venta descuenta stock; si el stock llegaría a negativo se avisa y se permite continuar con confirmación (ajuste posterior).
-- **RN-04** Un producto está «por agotarse» cuando stock ≤ mínimo.
-- **RN-05** Total de venta = suma de cantidad × precio unitario del momento (el precio queda guardado en el movimiento).
-- **RN-06** Margen = precio − costo; ganancia del día = suma de (precio − costo) × cantidad vendida.
-- **RN-07** Solo puede haber un cierre por día; la diferencia = efectivo contado − total vendido en efectivo.
+### De la propuesta
+- **RP-01** Sin permiso de cámara se puede escribir el código.
+- **RP-02** Las ventas descuentan primero del lote que vence antes.
+- **RP-03** Un lote sin existencias no alerta.
+- **RP-04** Un producto recién cargado no cuenta como sin rotación.
+- **RP-05** El precio sugerido no baja del costo sin advertirlo.
+- **RP-06** Una venta anterior a la alerta no cuenta.
 
 ## 4. Historias de usuario y criterios de aceptación
 
 Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pasa algo verificable.
 
-### HU-01 — Cargar el catálogo de productos
+### HU-01 — Escaneo de código de barras
 
-**Como** dueño de tienda **quiero** crear productos con código, costo, precio, categoría y stock inicial **para** tener mi inventario en la app.
+**Como** dueño o encargado **quiero** escaneo de código de barras **para** registrar sin teclear.
 
-**Fase:** 2 — Productos y escáner
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-**Criterios de aceptación:**
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando escaneo un producto, entonces se abre su ficha o el alta con el código cargado.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-01, entonces la app lo impide o lo avisa: «Sin permiso de cámara se puede escribir el código».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-1. **Dado:** el formulario de producto. **Cuando:** escaneo un código con la cámara. **Entonces:** el campo código se completa solo.
-2. **Dado:** un código que ya existe. **Cuando:** intento crear otro producto con ese código. **Entonces:** la app avisa y ofrece abrir el producto existente.
+### HU-02 — Lotes con fecha de vencimiento
 
-Criterios comunes a toda historia:
+**Como** dueño o encargado **quiero** lotes con fecha de vencimiento **para** controlar cada ingreso por separado.
 
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-### HU-02 — Vender escaneando
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando cargo una entrada con vencimiento, entonces se crea un lote con su cantidad.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-02, entonces la app lo impide o lo avisa: «Las ventas descuentan primero del lote que vence antes».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-**Como** dueño de tienda **quiero** escanear productos y confirmar la venta **para** cobrar rápido.
+### HU-03 — Alertas por días restantes
 
-**Fase:** 3 — Ventas y movimientos
+**Como** dueño o encargado **quiero** alertas por días restantes **para** actuar antes de perder mercadería.
 
-**Criterios de aceptación:**
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-1. **Dado:** la pantalla de venta. **Cuando:** escaneo 3 productos. **Entonces:** se arma la lista con el total y al confirmar baja el stock.
-2. **Dado:** un código no registrado. **Cuando:** lo escaneo. **Entonces:** la app ofrece crear el producto sobre la marcha.
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando abro Alertas, entonces veo lotes que vencen en 30, 15 y 7 días.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-03, entonces la app lo impide o lo avisa: «Un lote sin existencias no alerta».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-Criterios comunes a toda historia:
+### HU-04 — Lista sin rotación
 
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+**Como** dueño o encargado **quiero** lista sin rotación **para** detectar plata inmovilizada.
 
-### HU-03 — Registrar entradas de mercadería
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-**Como** dueño de tienda **quiero** sumar stock al recibir mercadería **para** mantener el inventario real.
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando elijo un período, entonces veo productos sin ventas y su costo.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-04, entonces la app lo impide o lo avisa: «Un producto recién cargado no cuenta como sin rotación».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-**Fase:** 3 — Ventas y movimientos
+### HU-05 — Sugerencia de oferta
 
-**Criterios de aceptación:**
+**Como** dueño o encargado **quiero** sugerencia de oferta **para** vender antes del vencimiento.
 
-1. **Dado:** un producto con stock 3. **Cuando:** registro una entrada de 24. **Entonces:** el stock pasa a 27 y queda un movimiento de entrada.
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-Criterios comunes a toda historia:
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando abro un lote en alerta, entonces se propone un descuento según los días restantes.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-05, entonces la app lo impide o lo avisa: «El precio sugerido no baja del costo sin advertirlo».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+### HU-06 — Reporte de pérdidas evitadas
 
-### HU-04 — Alertas de stock bajo
+**Como** dueño o encargado **quiero** reporte de pérdidas evitadas **para** demostrar que la app paga su costo.
 
-**Como** dueño de tienda **quiero** ver los productos por agotarse **para** reponer a tiempo.
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-**Fase:** 4 — Alertas y cierre diario
-
-**Criterios de aceptación:**
-
-1. **Dado:** un producto con mínimo 5 y stock 4. **Cuando:** abro Alertas. **Entonces:** aparece en la lista de reposición.
-2. **Dado:** llega el stock a 0. **Cuando:** abro Alertas. **Entonces:** aparece primero con la marca «agotado».
-
-Criterios comunes a toda historia:
-
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
-
-### HU-05 — Cierre de caja diario
-
-**Como** dueño de tienda **quiero** cerrar el día comparando lo vendido con el efectivo contado **para** saber si faltó o sobró plata.
-
-**Fase:** 4 — Alertas y cierre diario
-
-**Criterios de aceptación:**
-
-1. **Dado:** ventas por 1.250 Bs en efectivo. **Cuando:** ingreso efectivo contado 1.240 Bs. **Entonces:** el cierre muestra una diferencia de −10 Bs.
-2. **Dado:** ya existe el cierre de hoy. **Cuando:** intento cerrar de nuevo. **Entonces:** la app muestra el cierre existente y no duplica.
-
-Criterios comunes a toda historia:
-
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
-
-### HU-06 — Exportar a CSV
-
-**Como** dueño de tienda **quiero** exportar inventario y ventas **para** pasarlos al contador.
-
-**Fase:** 5 — Exportación CSV
-
-**Criterios de aceptación:**
-
-1. **Dado:** un inventario de 500 productos. **Cuando:** toco «Exportar inventario». **Entonces:** se genera un CSV con una fila por producto.
-2. **Dado:** ventas del mes. **Cuando:** toco «Exportar ventas». **Entonces:** se genera un CSV con una fila por línea de venta.
-
-Criterios comunes a toda historia:
-
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando abro el reporte mensual, entonces veo lo vendido de lotes en alerta y lo perdido.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-06, entonces la app lo impide o lo avisa: «Una venta anterior a la alerta no cuenta».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ## 5. Pantallas y navegación
+- `app/index.tsx` — Lista principal.
+- `app/nuevo.tsx` — Alta.
+- `app/detalle/[id].tsx` — Detalle.
+- HU-01: Cámara con lector y alta rápida.
+- HU-02: Lista de lotes en la ficha.
+- HU-03: Alertas por tramo y aviso local.
+- HU-04: Lista filtrable por período.
+- HU-05: Precio sugerido y editor de reglas.
+- HU-06: Reporte con exportación CSV.
 
-| Pantalla | Qué muestra | Acciones principales |
-|---|---|---|
-| Inicio | Ventas de hoy, ganancia estimada y productos por agotarse | Nueva venta, escanear |
-| Productos | Lista con búsqueda por nombre o código y filtro por categoría | Crear, editar, escanear |
-| Formulario de producto | Código, nombre, categoría, costo, precio, stock, mínimo | Guardar, escanear código |
-| Escáner | Vista de cámara con detección de códigos de barras | Escanear, linterna, ingresar manual |
-| Nueva venta | Líneas escaneadas con cantidad editable y total | Confirmar, cancelar |
-| Entradas | Producto, cantidad y costo opcional | Guardar |
-| Alertas | Productos bajo mínimo ordenados por urgencia | Registrar entrada |
-| Cierre del día | Total vendido, efectivo contado y diferencia | Cerrar, ver historial |
-| Exportar | Opciones de CSV | Exportar y compartir |
-
-**Navegación:** la pantalla de inicio es el punto de partida; desde ahí se llega a cada sección con un toque y se vuelve con el botón atrás. Las acciones frecuentes (nuevo registro) están siempre a la vista. La navegación se implementa con Expo Router (rutas por archivo en `app/`).
+Detalle en [PANTALLAS.md](PANTALLAS.md).
 
 ## 6. Modelo de datos
-
-Base SQLite local versionada con `PRAGMA user_version`. Las fechas se guardan como texto ISO 8601 y los montos como números reales (en bolivianos).
-
-### `productos`
-
-Catálogo con código de barras, costo, precio, stock y mínimo (se agrega categoría y estado activo respecto al README).
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `codigo` | TEXT | Único |
-| `nombre` | TEXT | Obligatorio |
-| `categoria` | TEXT | Opcional |
-| `costo` | REAL | Obligatorio; Por defecto 0 |
-| `precio` | REAL | Obligatorio |
-| `stock` | INTEGER | Obligatorio; Por defecto 0 |
-| `minimo` | INTEGER | Obligatorio; Por defecto 0 |
-| `activo` | INTEGER | Obligatorio; Por defecto 1 |
-
-### `ventas`
-
-Cabecera de cada venta con su total.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `fecha` | TEXT | Obligatorio |
-| `total` | REAL | Obligatorio |
-
-### `movimientos`
-
-Cada entrada, salida por venta o ajuste de stock.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `producto_id` | INTEGER | Obligatorio; Referencia a productos |
-| `tipo` | TEXT | Obligatorio |
-| `cantidad` | INTEGER | Obligatorio |
-| `precio_unitario` | REAL | Opcional |
-| `venta_id` | INTEGER | Referencia a ventas |
-| `fecha` | TEXT | Obligatorio |
-
-### `cierres`
-
-Cierre diario con total esperado, efectivo contado y diferencia.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `fecha` | TEXT | Obligatorio; Único |
-| `total` | REAL | Obligatorio |
-| `efectivo` | REAL | Obligatorio |
-| `diferencia` | REAL | Obligatorio; Por defecto 0 |
-
-Detalle de la política de migraciones: nunca editar una migración publicada; agregar una nueva al final de la lista en `src/db/schema.ts`.
+Tablas actuales: `productos`, `ventas`, `movimientos`, `cierres`. Cambios previstos y SQL en [DATOS.md](DATOS.md).
 
 ## 7. Casos borde a contemplar
-
-- Código leído con espacios o saltos de línea: se normaliza antes de buscar.
-- Dos productos sin código con el mismo nombre: advertir posible duplicado.
-- Cambio de precio: las ventas pasadas conservan el precio con el que se vendieron.
-- Anulación de una venta: genera movimientos inversos y no borra el historial.
-- Producto dado de baja con stock: se oculta de ventas pero se conserva en reportes.
+- Base vacía en el primer uso.
+- Nombres repetidos, textos muy largos y caracteres especiales.
+- Permiso de cámara, ubicación o avisos denegado.
+- La app se cierra en medio de un guardado.
+- Cambio de fecha o zona horaria del teléfono.
+- Sin permiso de cámara se puede escribir el código.
+- Las ventas descuentan primero del lote que vence antes.
+- Un lote sin existencias no alerta.
+- Un producto recién cargado no cuenta como sin rotación.
+- El precio sugerido no baja del costo sin advertirlo.
+- Una venta anterior a la alerta no cuenta.
 
 ## 8. Requisitos no funcionales
+- Uso sin conexión en todo lo que no dependa de un servidor.
+- Textos en español.
+- Listas fluidas con 1.000 registros.
+- Botones táctiles de al menos 44 puntos y buen contraste.
+- Datos personales mínimos y borrables.
 
-- **Offline total:** ninguna función del MVP requiere internet.
-- **Rendimiento:** la app abre en menos de 2 segundos; las listas responden de inmediato con cientos de registros (consultas con índices y listas virtualizadas).
-- **Privacidad:** los datos nunca salen del teléfono, salvo lo que el usuario comparte a propósito.
-- **Idioma y formato:** español de Bolivia, montos en bolivianos (Bs) con dos decimales, fechas día/mes/año.
-- **Usabilidad:** botones grandes, formularios cortos y flujos de pocos toques; pensado para usarse de pie y con una mano.
-- **Accesibilidad básica:** contraste suficiente, etiquetas de accesibilidad en botones y tamaño de texto que respeta el ajuste del sistema.
-- **Calidad:** `npm run lint`, `npx tsc --noEmit` y `npm test` pasan en cada commit (CI en GitHub Actions).
-- **Compatibilidad:** Android 8 o superior (probado con Expo Go y con el APK).
-
-### Capacidades de Expo que usa
-
-| Paquete | Para qué | Permiso |
-|---|---|---|
-| `expo-camera` | Escanear códigos de barras o QR | Cámara |
-| `expo-file-system` | Guardar y leer archivos locales (CSV, respaldos) | — |
-| `expo-sharing` | Compartir PDF, CSV o respaldos con otras apps | — |
+### Capacidades que usa
+| Módulo | Para qué |
+|---|---|
+| expo-sqlite | Datos locales |
+| expo-sharing | Compartir archivos |
+| expo-camera | Fotos y lectura de códigos |
+| expo-notifications | Avisos locales |
+| expo-file-system | Leer y escribir archivos |
 
 ## 9. Riesgos y mitigaciones
-
 | Riesgo | Mitigación |
 |---|---|
-| Lecturas de código lentas o fallidas con poca luz | Linterna, enfoque táctil e ingreso manual. |
-| Pérdida del teléfono con todo el inventario | Exportación CSV periódica y respaldo en v1.1. |
-| Cambios de esquema que rompan datos | Migraciones con `PRAGMA user_version`; nunca editar una migración publicada |
-| El alcance crece | Todo lo que no esté en la sección 2 va a «Después del MVP» en el [ROADMAP](ROADMAP.md) |
+| El problema no es lo bastante importante | Entrevistar antes de construir |
+| Cargar datos a mano cansa | Medir el tiempo de carga en el piloto |
+| Se pierde o daña el teléfono | Respaldo y restauración |
+| Permiso denegado | Alternativa manual en cada función |
 
-## 10. Criterios para lanzar el MVP (v1.0.0)
-
-- [ ] Todas las historias de la sección 4 cumplen sus criterios de aceptación.
-- [ ] Todas las reglas de negocio de la sección 3 tienen pruebas o verificación manual.
-- [ ] Probado en un teléfono Android real, en modo avión.
-- [ ] APK generado con `npm run build:apk` e instalado en un teléfono limpio.
-- [ ] README con capturas de pantalla y CHANGELOG actualizado.
-- [ ] Release v1.0.0 publicado con el APK adjunto.
+## 10. Criterios para lanzar la 1.0.0
+- [ ] Todas las historias aceptadas.
+- [ ] `npx tsc --noEmit` y `npm test` sin errores.
+- [ ] APK probado en un teléfono limpio y en modo avión.
+- [ ] Respaldo y restauración probados.
+- [ ] Piloto de dos semanas sin errores que impidan trabajar.
 
 ## 11. Glosario
-
-| Término | Significado en StockScan |
-|---|---|
-| `productos` | Catálogo con código de barras, costo, precio, stock y mínimo (se agrega categoría y estado activo respecto al README). |
-| `ventas` | Cabecera de cada venta con su total. |
-| `movimientos` | Cada entrada, salida por venta o ajuste de stock. |
-| `cierres` | Cierre diario con total esperado, efectivo contado y diferencia. |
-| `movimientos.tipo` | Valores: entrada, venta, ajuste |
+- **productos**: tabla con codigo, nombre, categoria, costo, precio, stock, minimo, activo.
+- **ventas**: tabla con fecha, total.
+- **movimientos**: tabla con producto id, tipo, cantidad, precio unitario, venta id, fecha.
+- **cierres**: tabla con fecha, total, efectivo, diferencia.
 
 ## 12. Mensajes estándar
-
 | Situación | Mensaje |
 |---|---|
-| Campo obligatorio vacío | Completá este campo |
-| Número inválido | Ingresá un número válido |
-| Monto cero o negativo | El monto debe ser mayor a 0 |
-| Fecha inválida | Fecha no válida |
-| Guardado correcto | Guardado |
-| Error al guardar | No se pudo guardar. Intentá de nuevo |
-| Confirmar borrado | ¿Borrar «{nombre}»? No se puede deshacer |
-| Lista vacía | Todavía no hay nada acá. Tocá «+» para empezar |
+| Guardado | Guardado correctamente. |
+| Error al guardar | No se pudo guardar. Intentá de nuevo. |
+| Campo vacío | Completá este campo. |
+| Lista vacía | Todavía no hay registros. |
+| Confirmar borrado | ¿Seguro que querés borrarlo? Esta acción no se puede deshacer. |
+| RP-01 | Sin permiso de cámara se puede escribir el código. |
+| RP-02 | Las ventas descuentan primero del lote que vence antes. |
+| RP-03 | Un lote sin existencias no alerta. |
+| RP-04 | Un producto recién cargado no cuenta como sin rotación. |
+| RP-05 | El precio sugerido no baja del costo sin advertirlo. |
+| RP-06 | Una venta anterior a la alerta no cuenta. |
 
 ## 13. Trazabilidad
-
-| Historia | Fase | Casos de prueba |
-|---|---|---|
-| HU-01 Cargar el catálogo de productos | 2 | CP-01-1, CP-01-2 |
-| HU-02 Vender escaneando | 3 | CP-02-1, CP-02-2 |
-| HU-03 Registrar entradas de mercadería | 3 | CP-03-1 |
-| HU-04 Alertas de stock bajo | 4 | CP-04-1, CP-04-2 |
-| HU-05 Cierre de caja diario | 4 | CP-05-1, CP-05-2 |
-| HU-06 Exportar a CSV | 5 | CP-06-1, CP-06-2 |
+| Historia | Regla | Pantalla | Datos |
+|---|---|---|---|
+| HU-01 | RP-01 | Cámara con lector y alta rápida | productos(codigo unico) |
+| HU-02 | RP-02 | Lista de lotes en la ficha | lotes(producto_id, vence, cantidad) |
+| HU-03 | RP-03 | Alertas por tramo y aviso local | ajustes(dias_alerta) |
+| HU-04 | RP-04 | Lista filtrable por período | consulta sobre ventas |
+| HU-05 | RP-05 | Precio sugerido y editor de reglas | reglas_oferta(dias, descuento) |
+| HU-06 | RP-06 | Reporte con exportación CSV | bajas(lote_id, cantidad, motivo) |
 
 ## 14. Documentos relacionados
-
-- [DATOS.md](DATOS.md) · [PANTALLAS.md](PANTALLAS.md) · [PRUEBAS.md](PRUEBAS.md) · [BACKLOG.md](BACKLOG.md) · [ROADMAP.md](ROADMAP.md) · [PLANNING.md](PLANNING.md)
+[PROPUESTA.md](PROPUESTA.md) · [PLANNING.md](PLANNING.md) · [ROADMAP.md](ROADMAP.md) · [BACKLOG.md](BACKLOG.md) · [DATOS.md](DATOS.md) · [PANTALLAS.md](PANTALLAS.md) · [PRUEBAS.md](PRUEBAS.md) · [ARQUITECTURA.md](ARQUITECTURA.md)
