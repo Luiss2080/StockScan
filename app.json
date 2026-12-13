@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "StockScan",
+    "slug": "stockscan",
+    "scheme": "stockscan",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.luiss2080.stockscan"
+    },
+    "android": {
+      "package": "com.luiss2080.stockscan"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
