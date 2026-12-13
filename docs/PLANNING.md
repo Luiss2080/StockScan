@@ -1,91 +1,303 @@
-# Plan de desarrollo de StockScan
+# Plan de desarrollo — StockScan
 
-Ya programado: lista y alta, pantalla de detalle y formularios (productos con entradas, ventas y stock actual). Falta probarlo en un teléfono. Ver [ESTADO.md](ESTADO.md).
+Guía para construir la propuesta **fase por fase**. Complementa a [ROADMAP.md](ROADMAP.md) (qué y cuándo), [PROPUESTA.md](PROPUESTA.md) (qué debe hacer la app) y [BACKLOG.md](BACKLOG.md) (issues).
+
+> Alertas de vencimiento y productos sin rotación, con sugerencia de oferta.
+
+La base ya está programada: proyecto Expo, SQLite, lista, alta, detalle y formularios (ver [ESTADO.md](ESTADO.md)). Falta probarla en un teléfono.
 
 ## Forma de trabajo
-1. Una rama por fase y commits chicos (`feat:`, `fix:`, `test:`, `docs:`).
-2. Primero la lógica y su prueba, después la pantalla.
-3. Probar en el teléfono al terminar cada tarea.
 
-**Terminado significa:** `npx tsc --noEmit` y `npm test` sin errores, funciona en modo avión lo que no dependa de un servidor, los datos persisten y los textos están en español.
+1. **Una fase por rama:** `git checkout -b fase-N-nombre`.
+2. **Un issue por tarea** (usá los títulos de abajo) y un milestone por fase.
+3. **Commits chicos** con prefijo: `feat:`, `fix:`, `test:`, `docs:`, `chore:`.
+4. **Pull request al cerrar la fase** con los criterios de salida marcados.
+5. **Primero la lógica pura y sus pruebas** (en `src/lib/`), después la pantalla.
+6. **Probá en el teléfono** al terminar cada tarea de pantalla.
 
-Duración estimada: **32 días** de trabajo (el piloto incluye dos semanas de uso).
+### Definición de «terminado»
+- [ ] `npx tsc --noEmit` y `npm test` sin errores.
+- [ ] Funciona en modo avión todo lo que no dependa de un servidor.
+- [ ] Estados vacíos, de carga y de error resueltos, con textos en español.
+- [ ] Los datos persisten al reiniciar la app.
+- [ ] La regla de negocio tiene prueba o verificación manual anotada.
+- [ ] CHANGELOG actualizado.
 
-## Fase 1: Completar la base
+## Calendario sugerido
 
-**Objetivo:** Dejar lo programado usable a diario. **Estimación:** 4 días. **Rama:** `fase-1`.
+| Fase | Nombre | Días | Acumulado | Tareas |
+|---|---|---|---|---|
+| 1 | Completar la base | 4 | 4 | 7 |
+| 2 | Núcleo de la propuesta | 9 | 13 | 15 |
+| 3 | Diferenciador | 7 | 20 | 15 |
+| 4 | Piloto y lanzamiento | 12 | 32 | 8 |
 
-### F1-T1 Probar la base en un teléfono (1 d)
-- [ ] Creo y consulto registros en modo avión sin errores
+Total: **32 días**. Si una fase se pasa del doble, recortá alcance dentro de la fase en lugar de saltar a la siguiente.
 
-### F1-T2 Editar y borrar registros (3 d)
-- [ ] Corrijo o elimino un registro, con confirmación antes de borrar
+---
 
-## Fase 2: Núcleo de la propuesta
+## Fase 1 — Completar la base
 
-**Objetivo:** Construir lo que el cliente usa cada semana. **Estimación:** 9 días. **Rama:** `fase-2`.
+**Estimación:** 4 días. **Rama sugerida:** `fase-1-completar-la-base`.
 
-### F2-T1 Escaneo de código de barras (3 d)
-- [ ] Datos: tablas, migración y consultas necesarias (solo agregar al arreglo de migraciones)
-- [ ] Lógica: regla en `src/lib/` con su prueba
-- [ ] Pantalla: flujo completo con estados vacíos y errores en español
-- [ ] Verificar en un teléfono en modo avión
+**Objetivo:** Dejar lo ya programado verificado en un teléfono y permitir corregir errores de carga.
 
-**Se acepta cuando:** Escanear un código abre el producto o propone crearlo.
+**Historias que se completan:** ninguna (preparación y entrega).
 
-### F2-T2 Lotes con fecha de vencimiento (3 d)
-- [ ] Datos: tablas, migración y consultas necesarias (solo agregar al arreglo de migraciones)
-- [ ] Lógica: regla en `src/lib/` con su prueba
-- [ ] Pantalla: flujo completo con estados vacíos y errores en español
-- [ ] Verificar en un teléfono en modo avión
+**Tareas**
+- [ ] **F1-T1** Instalar dependencias (npm install) y abrir la app en Expo Go (1 h)
+- [ ] **F1-T2** Probar alta, lista y detalle en modo avión y anotar fallas (2 h)
+- [ ] **F1-T3** Revisar que la base se cree y migre sola en una instalación limpia (3 h)
+- [ ] **F1-T4** Editar registros reutilizando el formulario, con validación (7 h)
+- [ ] **F1-T5** Borrar registros con confirmación y borrado de sus datos relacionados (5 h)
+- [ ] **F1-T6** Pruebas de las funciones de edición y borrado (4 h)
+- [ ] **F1-T7** Actualizar ESTADO.md y CHANGELOG (2 h)
 
-**Se acepta cuando:** Un producto admite varios lotes con fechas distintas.
+**Criterio de salida**
+- [ ] Creo, edito, borro y consulto en modo avión sin errores.
+- [ ] Los datos siguen ahí al reiniciar la app.
+- [ ] Definición de «terminado» cumplida.
 
-### F2-T3 Alertas por días restantes (3 d)
-- [ ] Datos: tablas, migración y consultas necesarias (solo agregar al arreglo de migraciones)
-- [ ] Lógica: regla en `src/lib/` con su prueba
-- [ ] Pantalla: flujo completo con estados vacíos y errores en español
-- [ ] Verificar en un teléfono en modo avión
+---
 
-**Se acepta cuando:** Veo los lotes que vencen en 30, 15 y 7 días.
+## Fase 2 — Núcleo de la propuesta
 
-## Fase 3: Diferenciador
+**Estimación:** 9 días. **Rama sugerida:** `fase-2-nucleo-de-la-propuesta`.
 
-**Objetivo:** Construir lo que justifica pagar por la app. **Estimación:** 7 días. **Rama:** `fase-3`.
+**Objetivo:** Construir lo que el cliente usa cada semana.
 
-### F3-T1 Lista sin rotación (2 d)
-- [ ] Datos: tablas, migración y consultas necesarias (solo agregar al arreglo de migraciones)
-- [ ] Lógica: regla en `src/lib/` con su prueba
-- [ ] Pantalla: flujo completo con estados vacíos y errores en español
-- [ ] Verificar en un teléfono en modo avión
+**Historias que se completan:** HU-01 (Escaneo de código de barras), HU-02 (Lotes con fecha de vencimiento), HU-03 (Alertas por días restantes).
 
-**Se acepta cuando:** Listo productos sin ventas en el período elegido.
+### HU-01 — Escaneo de código de barras
 
-### F3-T2 Sugerencia de oferta (2 d)
-- [ ] Datos: tablas, migración y consultas necesarias (solo agregar al arreglo de migraciones)
-- [ ] Lógica: regla en `src/lib/` con su prueba
-- [ ] Pantalla: flujo completo con estados vacíos y errores en español
-- [ ] Verificar en un teléfono en modo avión
+**Como** dueño o encargado **quiero** escaneo de código de barras **para** registrar sin teclear.
 
-**Se acepta cuando:** Se propone un descuento según los días restantes.
+- **Datos sugeridos:** `productos(codigo unico)`
+- **Pantalla:** Cámara con lector y alta rápida
+- **Caso borde:** Sin permiso de cámara se puede escribir el código
 
-### F3-T3 Reporte de pérdidas evitadas (3 d)
-- [ ] Datos: tablas, migración y consultas necesarias (solo agregar al arreglo de migraciones)
-- [ ] Lógica: regla en `src/lib/` con su prueba
-- [ ] Pantalla: flujo completo con estados vacíos y errores en español
-- [ ] Verificar en un teléfono en modo avión
+**Tareas**
+- [ ] **F2-T1** Datos (productos(codigo unico)) con migración y consultas (3.5 h)
+- [ ] **F2-T2** Reglas en src/lib/ con pruebas, incluido el caso «Sin permiso de cámara se puede escribir el código» (4.5 h)
+- [ ] **F2-T3** Pantalla (Cámara con lector y alta rápida) (6.5 h)
+- [ ] **F2-T4** Estados vacíos, carga y errores con mensajes en español (2 h)
+- [ ] **F2-T5** Verificación manual de HU-01 en un teléfono y CHANGELOG (2 h)
 
-**Se acepta cuando:** El reporte suma lo vendido de lotes en alerta.
+**Pruebas de aceptación manuales**
+- [ ] Dado que uso la app, cuando escaneo un producto, entonces se abre su ficha o el alta con el código cargado.
+- [ ] Caso borde: Sin permiso de cámara se puede escribir el código.
+- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
 
-## Fase 4: Piloto y lanzamiento
+### HU-02 — Lotes con fecha de vencimiento
 
-**Objetivo:** Validar con clientes reales y publicar. **Estimación:** 12 días. **Rama:** `fase-4`.
+**Como** dueño o encargado **quiero** lotes con fecha de vencimiento **para** controlar cada ingreso por separado.
 
-### F4-T1 Piloto con 1 a 3 clientes (10 d)
-- [ ] Usan la app dos semanas y anoto qué falta
+- **Datos sugeridos:** `lotes(producto_id, vence, cantidad)`
+- **Pantalla:** Lista de lotes en la ficha
+- **Caso borde:** Las ventas descuentan primero del lote que vence antes
 
-### F4-T2 APK y release v1.0.0 (2 d)
-- [ ] El APK instala y funciona en un teléfono limpio
+**Tareas**
+- [ ] **F2-T6** Datos (lotes(producto_id, vence, cantidad)) con migración y consultas (3.5 h)
+- [ ] **F2-T7** Reglas en src/lib/ con pruebas, incluido el caso «Las ventas descuentan primero del lote que vence antes» (4.5 h)
+- [ ] **F2-T8** Pantalla (Lista de lotes en la ficha) (6.5 h)
+- [ ] **F2-T9** Estados vacíos, carga y errores con mensajes en español (2 h)
+- [ ] **F2-T10** Verificación manual de HU-02 en un teléfono y CHANGELOG (2 h)
 
-## Si te trabás
-Más de dos horas sin avanzar: reducí la tarea al caso mínimo y anotá lo que quedó fuera en el backlog.
+**Pruebas de aceptación manuales**
+- [ ] Dado que uso la app, cuando cargo una entrada con vencimiento, entonces se crea un lote con su cantidad.
+- [ ] Caso borde: Las ventas descuentan primero del lote que vence antes.
+- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+
+### HU-03 — Alertas por días restantes
+
+**Como** dueño o encargado **quiero** alertas por días restantes **para** actuar antes de perder mercadería.
+
+- **Datos sugeridos:** `ajustes(dias_alerta)`
+- **Pantalla:** Alertas por tramo y aviso local
+- **Caso borde:** Un lote sin existencias no alerta
+
+**Tareas**
+- [ ] **F2-T11** Datos (ajustes(dias_alerta)) con migración y consultas (3.5 h)
+- [ ] **F2-T12** Reglas en src/lib/ con pruebas, incluido el caso «Un lote sin existencias no alerta» (4.5 h)
+- [ ] **F2-T13** Pantalla (Alertas por tramo y aviso local) (6.5 h)
+- [ ] **F2-T14** Estados vacíos, carga y errores con mensajes en español (2 h)
+- [ ] **F2-T15** Verificación manual de HU-03 en un teléfono y CHANGELOG (2 h)
+
+**Pruebas de aceptación manuales**
+- [ ] Dado que uso la app, cuando abro Alertas, entonces veo lotes que vencen en 30, 15 y 7 días.
+- [ ] Caso borde: Un lote sin existencias no alerta.
+- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+
+**Criterio de salida**
+- [ ] HU-01: se abre su ficha o el alta con el código cargado.
+- [ ] HU-02: se crea un lote con su cantidad.
+- [ ] HU-03: veo lotes que vencen en 30, 15 y 7 días.
+- [ ] Definición de «terminado» cumplida.
+
+---
+
+## Fase 3 — Diferenciador
+
+**Estimación:** 7 días. **Rama sugerida:** `fase-3-diferenciador`.
+
+**Objetivo:** Construir lo que justifica pagar por la app.
+
+**Historias que se completan:** HU-04 (Lista sin rotación), HU-05 (Sugerencia de oferta), HU-06 (Reporte de pérdidas evitadas).
+
+### HU-04 — Lista sin rotación
+
+**Como** dueño o encargado **quiero** lista sin rotación **para** detectar plata inmovilizada.
+
+- **Datos sugeridos:** `consulta sobre ventas`
+- **Pantalla:** Lista filtrable por período
+- **Caso borde:** Un producto recién cargado no cuenta como sin rotación
+
+**Tareas**
+- [ ] **F3-T1** Datos (consulta sobre ventas) con migración y consultas (2.5 h)
+- [ ] **F3-T2** Reglas en src/lib/ con pruebas, incluido el caso «Un producto recién cargado no cuenta como sin rotación» (3 h)
+- [ ] **F3-T3** Pantalla (Lista filtrable por período) (4 h)
+- [ ] **F3-T4** Estados vacíos, carga y errores con mensajes en español (1 h)
+- [ ] **F3-T5** Verificación manual de HU-04 en un teléfono y CHANGELOG (1 h)
+
+**Pruebas de aceptación manuales**
+- [ ] Dado que uso la app, cuando elijo un período, entonces veo productos sin ventas y su costo.
+- [ ] Caso borde: Un producto recién cargado no cuenta como sin rotación.
+- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+
+### HU-05 — Sugerencia de oferta
+
+**Como** dueño o encargado **quiero** sugerencia de oferta **para** vender antes del vencimiento.
+
+- **Datos sugeridos:** `reglas_oferta(dias, descuento)`
+- **Pantalla:** Precio sugerido y editor de reglas
+- **Caso borde:** El precio sugerido no baja del costo sin advertirlo
+
+**Tareas**
+- [ ] **F3-T6** Datos (reglas_oferta(dias, descuento)) con migración y consultas (2.5 h)
+- [ ] **F3-T7** Reglas en src/lib/ con pruebas, incluido el caso «El precio sugerido no baja del costo sin advertirlo» (3 h)
+- [ ] **F3-T8** Pantalla (Precio sugerido y editor de reglas) (4 h)
+- [ ] **F3-T9** Estados vacíos, carga y errores con mensajes en español (1 h)
+- [ ] **F3-T10** Verificación manual de HU-05 en un teléfono y CHANGELOG (1 h)
+
+**Pruebas de aceptación manuales**
+- [ ] Dado que uso la app, cuando abro un lote en alerta, entonces se propone un descuento según los días restantes.
+- [ ] Caso borde: El precio sugerido no baja del costo sin advertirlo.
+- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+
+### HU-06 — Reporte de pérdidas evitadas
+
+**Como** dueño o encargado **quiero** reporte de pérdidas evitadas **para** demostrar que la app paga su costo.
+
+- **Datos sugeridos:** `bajas(lote_id, cantidad, motivo)`
+- **Pantalla:** Reporte con exportación CSV
+- **Caso borde:** Una venta anterior a la alerta no cuenta
+
+**Tareas**
+- [ ] **F3-T11** Datos (bajas(lote_id, cantidad, motivo)) con migración y consultas (3.5 h)
+- [ ] **F3-T12** Reglas en src/lib/ con pruebas, incluido el caso «Una venta anterior a la alerta no cuenta» (4.5 h)
+- [ ] **F3-T13** Pantalla (Reporte con exportación CSV) (6.5 h)
+- [ ] **F3-T14** Estados vacíos, carga y errores con mensajes en español (2 h)
+- [ ] **F3-T15** Verificación manual de HU-06 en un teléfono y CHANGELOG (2 h)
+
+**Pruebas de aceptación manuales**
+- [ ] Dado que uso la app, cuando abro el reporte mensual, entonces veo lo vendido de lotes en alerta y lo perdido.
+- [ ] Caso borde: Una venta anterior a la alerta no cuenta.
+- [ ] Cierro y vuelvo a abrir la app: lo registrado sigue ahí.
+
+**Criterio de salida**
+- [ ] HU-04: veo productos sin ventas y su costo.
+- [ ] HU-05: se propone un descuento según los días restantes.
+- [ ] HU-06: veo lo vendido de lotes en alerta y lo perdido.
+- [ ] Definición de «terminado» cumplida.
+
+---
+
+## Fase 4 — Piloto y lanzamiento
+
+**Estimación:** 12 días. **Rama sugerida:** `fase-4-piloto-y-lanzamiento`.
+
+**Objetivo:** Validar con clientes reales y publicar la versión 1.0.0.
+
+**Historias que se completan:** ninguna (preparación y entrega).
+
+**Tareas**
+- [ ] **F4-T1** Preparar datos de ejemplo y guía de uso de una página (4 h)
+- [ ] **F4-T2** Respaldo y restauración de la base antes de entregar la app a un cliente (8 h)
+- [ ] **F4-T3** Generar el APK (configurar EAS o compilación local) (6 h)
+- [ ] **F4-T4** Instalar en 1 a 3 clientes piloto y explicar el uso (8 h)
+- [ ] **F4-T5** Seguimiento semanal durante dos semanas y registro de problemas (20 h)
+- [ ] **F4-T6** Corregir los errores del piloto (18 h)
+- [ ] **F4-T7** Íconos, nombre, textos y capturas para el README (5 h)
+- [ ] **F4-T8** Publicar el release v1.0.0 y anotar precio acordado (3 h)
+
+**Criterio de salida**
+- [ ] El APK instala y funciona en un teléfono limpio.
+- [ ] Al menos un cliente usó la app dos semanas y dijo cuánto pagaría.
+- [ ] Definición de «terminado» cumplida.
+
+---
+
+## Lanzamiento (v1.0.0)
+- [ ] Revisar todas las historias de [PROPUESTA.md](PROPUESTA.md) y marcar sus criterios.
+- [ ] Capturas de pantalla para el README.
+- [ ] Revisar textos, íconos y nombre en `app.json`.
+- [ ] Probar el APK en un teléfono limpio, sin Expo Go.
+- [ ] Publicar el release con el APK.
+- [ ] Pasar las ideas pendientes a issues para la versión 1.1.
+
+## Plantilla de issue
+```
+Título: [F2-T1] <tarea>
+Fase: N — <nombre>
+Historia: HU-XX
+Criterios:
+- [ ] ...
+Notas técnicas: ...
+```
+
+## Cronograma día por día (fases 1 a 3)
+
+Jornadas de 6 horas efectivas. Si un día se atrasa, mové la tarea al siguiente, no la saltees.
+
+### Fase 1 — Completar la base
+- **Día 1:** `F1-T1` Instalar dependencias (npm install) y abrir la app en Expo Go (1 h); `F1-T2` Probar alta, lista y detalle en modo avión y anotar fallas (2 h); `F1-T3` Revisar que la base se cree y migre sola en una instalación limpia (3 h).
+- **Día 2:** `F1-T4` Editar registros reutilizando el formulario, con validación (6 h).
+- **Día 3:** `F1-T4` Editar registros reutilizando el formulario, con validación (1 h); `F1-T5` Borrar registros con confirmación y borrado de sus datos relacionados (5 h).
+- **Día 4:** `F1-T6` Pruebas de las funciones de edición y borrado (4 h); `F1-T7` Actualizar ESTADO.md y CHANGELOG (2 h).
+
+### Fase 2 — Núcleo de la propuesta
+- **Día 5:** `F2-T1` Escaneo de código de barras: datos (productos(codigo unico)) con migración y consultas (3.5 h); `F2-T2` Escaneo de código de barras: reglas en src/lib/ con pruebas, incluido el caso «Sin permiso de cámara se puede escribir el código» (2.5 h).
+- **Día 6:** `F2-T2` Escaneo de código de barras: reglas en src/lib/ con pruebas, incluido el caso «Sin permiso de cámara se puede escribir el código» (2 h); `F2-T3` Escaneo de código de barras: pantalla (Cámara con lector y alta rápida) (4 h).
+- **Día 7:** `F2-T3` Escaneo de código de barras: pantalla (Cámara con lector y alta rápida) (2.5 h); `F2-T4` Escaneo de código de barras: estados vacíos, carga y errores con mensajes en español (2 h); `F2-T5` Escaneo de código de barras: verificación manual de HU-01 en un teléfono y CHANGELOG (1.5 h).
+- **Día 8:** `F2-T5` Escaneo de código de barras: verificación manual de HU-01 en un teléfono y CHANGELOG (0.5 h); `F2-T6` Lotes con fecha de vencimiento: datos (lotes(producto_id, vence, cantidad)) con migración y consultas (3.5 h); `F2-T7` Lotes con fecha de vencimiento: reglas en src/lib/ con pruebas, incluido el caso «Las ventas descuentan primero del lote que vence antes» (2 h).
+- **Día 9:** `F2-T7` Lotes con fecha de vencimiento: reglas en src/lib/ con pruebas, incluido el caso «Las ventas descuentan primero del lote que vence antes» (2.5 h); `F2-T8` Lotes con fecha de vencimiento: pantalla (Lista de lotes en la ficha) (3.5 h).
+- **Día 10:** `F2-T8` Lotes con fecha de vencimiento: pantalla (Lista de lotes en la ficha) (3 h); `F2-T9` Lotes con fecha de vencimiento: estados vacíos, carga y errores con mensajes en español (2 h); `F2-T10` Lotes con fecha de vencimiento: verificación manual de HU-02 en un teléfono y CHANGELOG (1 h).
+- **Día 11:** `F2-T10` Lotes con fecha de vencimiento: verificación manual de HU-02 en un teléfono y CHANGELOG (1 h); `F2-T11` Alertas por días restantes: datos (ajustes(dias_alerta)) con migración y consultas (3.5 h); `F2-T12` Alertas por días restantes: reglas en src/lib/ con pruebas, incluido el caso «Un lote sin existencias no alerta» (1.5 h).
+- **Día 12:** `F2-T12` Alertas por días restantes: reglas en src/lib/ con pruebas, incluido el caso «Un lote sin existencias no alerta» (3 h); `F2-T13` Alertas por días restantes: pantalla (Alertas por tramo y aviso local) (3 h).
+- **Día 13:** `F2-T13` Alertas por días restantes: pantalla (Alertas por tramo y aviso local) (3.5 h); `F2-T14` Alertas por días restantes: estados vacíos, carga y errores con mensajes en español (2 h); `F2-T15` Alertas por días restantes: verificación manual de HU-03 en un teléfono y CHANGELOG (0.5 h).
+- **Día 14:** `F2-T15` Alertas por días restantes: verificación manual de HU-03 en un teléfono y CHANGELOG (1.5 h); `F3-T1` Lista sin rotación: datos (consulta sobre ventas) con migración y consultas (2.5 h); `F3-T2` Lista sin rotación: reglas en src/lib/ con pruebas, incluido el caso «Un producto recién cargado no cuenta como sin rotación» (2 h).
+
+### Fase 3 — Diferenciador
+- **Día 15:** `F3-T2` Lista sin rotación: reglas en src/lib/ con pruebas, incluido el caso «Un producto recién cargado no cuenta como sin rotación» (1 h); `F3-T3` Lista sin rotación: pantalla (Lista filtrable por período) (4 h); `F3-T4` Lista sin rotación: estados vacíos, carga y errores con mensajes en español (1 h).
+- **Día 16:** `F3-T5` Lista sin rotación: verificación manual de HU-04 en un teléfono y CHANGELOG (1 h); `F3-T6` Sugerencia de oferta: datos (reglas_oferta(dias, descuento)) con migración y consultas (2.5 h); `F3-T7` Sugerencia de oferta: reglas en src/lib/ con pruebas, incluido el caso «El precio sugerido no baja del costo sin advertirlo» (2.5 h).
+- **Día 17:** `F3-T7` Sugerencia de oferta: reglas en src/lib/ con pruebas, incluido el caso «El precio sugerido no baja del costo sin advertirlo» (0.5 h); `F3-T8` Sugerencia de oferta: pantalla (Precio sugerido y editor de reglas) (4 h); `F3-T9` Sugerencia de oferta: estados vacíos, carga y errores con mensajes en español (1 h); `F3-T10` Sugerencia de oferta: verificación manual de HU-05 en un teléfono y CHANGELOG (0.5 h).
+- **Día 18:** `F3-T10` Sugerencia de oferta: verificación manual de HU-05 en un teléfono y CHANGELOG (0.5 h); `F3-T11` Reporte de pérdidas evitadas: datos (bajas(lote_id, cantidad, motivo)) con migración y consultas (3.5 h); `F3-T12` Reporte de pérdidas evitadas: reglas en src/lib/ con pruebas, incluido el caso «Una venta anterior a la alerta no cuenta» (2 h).
+- **Día 19:** `F3-T12` Reporte de pérdidas evitadas: reglas en src/lib/ con pruebas, incluido el caso «Una venta anterior a la alerta no cuenta» (2.5 h); `F3-T13` Reporte de pérdidas evitadas: pantalla (Reporte con exportación CSV) (3.5 h).
+- **Día 20:** `F3-T13` Reporte de pérdidas evitadas: pantalla (Reporte con exportación CSV) (3 h); `F3-T14` Reporte de pérdidas evitadas: estados vacíos, carga y errores con mensajes en español (2 h); `F3-T15` Reporte de pérdidas evitadas: verificación manual de HU-06 en un teléfono y CHANGELOG (1 h).
+- **Día 21:** `F3-T15` Reporte de pérdidas evitadas: verificación manual de HU-06 en un teléfono y CHANGELOG (1 h).
+
+### Fase 4 — Piloto y lanzamiento
+- **Primeros 3 días:** datos de ejemplo, respaldo y APK.
+- **Dos semanas de piloto:** instalar, acompañar una vez por semana y anotar problemas.
+- **Últimos días:** corregir, preparar capturas y publicar.
+
+## Rutina diaria
+1. Releé la tarea del día en [BACKLOG.md](BACKLOG.md) y su historia en [PROPUESTA.md](PROPUESTA.md).
+2. Escribí primero la prueba de la lógica, después el código.
+3. Probá en el teléfono antes del commit.
+4. Cerrá con un commit, el issue marcado y una línea en el CHANGELOG.
+
+## Qué hacer si te trabás
+- Más de 2 horas sin avanzar: reducí al caso mínimo y anotá lo que quedó fuera como issue `mejora`.
+- Duda de alcance: [PROPUESTA.md](PROPUESTA.md); si no está, no entra en la 1.0.
+- Duda de reglas de la versión base: [SPEC.md](SPEC.md).
