@@ -4,17 +4,17 @@
 
 # StockScan
 
-**Inventario con escáner de códigos de barras, alertas de stock mínimo y cierre de caja diario para tiendas pequeñas. Offline-first.**
+**Alertas de vencimiento y productos sin rotación, con sugerencia de oferta.**
 
 <p>
-<img src="https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo&logoColor=white" alt="Expo"/>
-<img src="https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Native"/>
-<img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript"/>
-<img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite"/>
-<img src="https://img.shields.io/badge/Licencia-MIT-green?style=for-the-badge" alt="MIT"/>
+<img src="https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo" alt="Expo"/>
+<img src="https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react" alt="React_Native"/>
+<img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript" alt="TypeScript"/>
+<img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite" alt="SQLite"/>
+<img src="https://img.shields.io/badge/Licencia-MIT-green?style=for-the-badge" alt="Licencia-MIT"/>
 </p>
 
-[🚀 Características](#-características) · [🧰 Stack](#-stack) · [📂 Estructura](#-estructura) · [🔧 Configuración](#-configuración) · [🧪 Pruebas](#-pruebas) · [🤝 Contribuir](#-contribuir) · [📄 Licencia](#-licencia)
+[💡 Propuesta](#-propuesta) · [🚀 Características](#-características) · [🧰 Stack](#-stack) · [📂 Estructura](#-estructura) · [🔧 Configuración](#-configuración) · [🧪 Pruebas](#-pruebas) · [🤝 Contribuir](#-contribuir) · [📄 Licencia](#-licencia)
 
 </div>
 
@@ -24,65 +24,53 @@
 
 Alertas de vencimiento y productos sin rotación, con sugerencia de oferta.
 
-**Para:** Farmacias, minimarkets y distribuidoras · **Estado:** propuesta, aún sin construir
-
-📋 [Especificación](docs/SPEC.md) · 🗺️ [Plan de trabajo](docs/PLAN.md)
-
-> La especificación y el plan amplían las características y el roadmap de abajo. Las funciones compartidas entre varios dispositivos necesitarán un servidor.
+**Para:** Farmacias, minimarkets y distribuidoras · **Estado:** en desarrollo (base programada, sin probar en teléfono)
 
 ## 🚀 Características
 
-- **Escáner de códigos** con la cámara para vender y reponer.
-- **Stock mínimo**: alertas de productos por agotarse.
-- **Ventas rápidas** y entradas de mercadería.
-- **Cierre de caja diario** con totales.
-- **Catálogo** con costo, precio y categoría.
-- **Exportación CSV** de inventario y ventas.
+### Ya programado
+- Lista y alta, pantalla de detalle y formularios: productos con entradas, ventas y stock actual.
+- Base de datos local SQLite y validaciones con pruebas.
 
-> Sin servidores, sin suscripciones y sin servicios de pago: todos los datos viven en el dispositivo (SQLite).
+### Planificado
+- [ ] Escaneo de código de barras
+- [ ] Lotes con fecha de vencimiento
+- [ ] Alertas por días restantes
+- [ ] Lista sin rotación
+- [ ] Sugerencia de oferta
+- [ ] Reporte de pérdidas evitadas
 
 ## 🧰 Stack
 
 | Capa | Tecnología |
-| --- | --- |
+|---|---|
 | App | React Native + Expo (TypeScript) |
-| Datos | SQLite local (`expo-sqlite`) |
 | Navegación | Expo Router |
-| Distribución | APK / EAS Build local |
-
-### Modelo de datos
-
-- `productos (id, codigo, nombre, costo, precio, stock, minimo)`
-- `movimientos (id, producto_id, tipo, cantidad, fecha)`
-- `ventas (id, fecha, total)`
-- `cierres (id, fecha, total, efectivo)`
+| Datos | SQLite local (expo-sqlite) |
+| Pruebas | Jest |
 
 ## 🗺️ Roadmap
 
-- [ ] 1. Estructura base y navegación
-- [ ] 2. Productos y escáner
-- [ ] 3. Ventas y movimientos
-- [ ] 4. Alertas y cierre diario
-- [ ] 5. Exportación CSV
+1. Completar la base (4 días)
+2. Núcleo de la propuesta (9 días)
+3. Diferenciador (7 días)
+4. Piloto y lanzamiento (12 días)
 
-> Detalle fase por fase: [docs/ROADMAP.md](docs/ROADMAP.md) · [docs/SPEC.md](docs/SPEC.md) · [docs/PLANNING.md](docs/PLANNING.md) · [docs/DATOS.md](docs/DATOS.md) · [docs/PANTALLAS.md](docs/PANTALLAS.md) · [docs/PRUEBAS.md](docs/PRUEBAS.md) · [docs/BACKLOG.md](docs/BACKLOG.md)
+📋 [Propuesta](docs/PROPUESTA.md) · [Especificación base](docs/SPEC.md) · [Plan](docs/PLAN.md) · [Planning](docs/PLANNING.md) · [Roadmap](docs/ROADMAP.md) · [Backlog](docs/BACKLOG.md) · [Estado del código](docs/ESTADO.md)
 
 ## 📂 Estructura
 
-```text
+```
 StockScan/
-├── app/            # Pantallas y rutas (Expo Router)
-├── src/
-│   ├── db/         # Esquema y consultas SQLite
-│   ├── components/ # Componentes reutilizables
-│   └── lib/        # Utilidades
-├── docs/assets/    # Logo y recursos del README
-└── .github/        # Plantillas, CI y Dependabot
+├── app/        # Pantallas y rutas
+├── src/        # Base de datos, componentes y lógica
+├── docs/       # Propuesta, planes y estado
+└── .github/    # CI y plantillas
 ```
 
 ## 🔧 Configuración
 
-Requisitos: Node.js 20+ y la app Expo Go (o un emulador).
+Requisitos: Node.js 20+ y Expo Go o un emulador.
 
 ```bash
 git clone https://github.com/Luiss2080/StockScan.git
@@ -90,8 +78,6 @@ cd StockScan
 npm install
 npx expo start
 ```
-
-> El repositorio está en fase inicial: la estructura y la documentación están listas y el código de la app se construye siguiendo el roadmap.
 
 ## 🧪 Pruebas
 
@@ -102,11 +88,11 @@ npx tsc --noEmit
 
 ## 🤝 Contribuir
 
-Lee la [guía de contribución](CONTRIBUTING.md) y el [código de conducta](CODE_OF_CONDUCT.md). Para reportar vulnerabilidades consulta la [política de seguridad](SECURITY.md); para dudas, [SUPPORT.md](SUPPORT.md).
+Leé la [guía de contribución](CONTRIBUTING.md) y el [código de conducta](CODE_OF_CONDUCT.md). Seguridad: [SECURITY.md](SECURITY.md). Ayuda: [SUPPORT.md](SUPPORT.md).
 
 ## 📄 Licencia
 
-Distribuido bajo licencia MIT. Consulta [LICENSE](LICENSE).
+Licencia MIT. Ver [LICENSE](LICENSE).
 
 ---
 
