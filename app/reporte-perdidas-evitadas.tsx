@@ -71,6 +71,8 @@ export default function Reporte() {
   }
 
   const r = datos?.reporte;
+  const nombre = nombreMes(`${mes}-01`);
+  const titulo = nombre.charAt(0).toUpperCase() + nombre.slice(1);
   const neto = r ? r.perdidaEvitada - r.perdido : 0;
   const encabezado = <EncabezadoApp titulo="Pérdidas evitadas" subtitulo="Lo que la app te hizo ahorrar" onAtras={() => (router.canGoBack() ? router.back() : router.replace('/'))} />;
   const flecha = (n: number, deshabilitada: boolean) => (
@@ -85,7 +87,7 @@ export default function Reporte() {
         <Hoja relleno={espacios.xl} curva className="gap-l">
           <View className="flex-row items-center gap-m">
             {flecha(-1, false)}
-            <Text className="flex-1 text-center font-extra text-[17px] capitalize text-tinta">{nombreMes(`${mes}-01`)}</Text>
+            <Text className="flex-1 text-center font-extra text-[17px] text-tinta">{titulo}</Text>
             {flecha(1, mes >= actual)}
           </View>
           {r ? (
