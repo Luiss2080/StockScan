@@ -12,6 +12,7 @@ export async function programarAvisoDiario(porVencer: number, vencidos: number):
   if (!avisoDisponible) return false;
   const permiso = await Notifications.requestPermissionsAsync();
   if (!permiso.granted) return false;
+  // eslint-disable-next-line import/namespace -- falso positivo: AndroidImportance se reexporta con export *
   if (Platform.OS === 'android') await Notifications.setNotificationChannelAsync('vencimientos', { name: 'Vencimientos', importance: Notifications.AndroidImportance.DEFAULT });
   await Notifications.cancelScheduledNotificationAsync(ID);
   const partes = [porVencer ? `${porVencer} ${porVencer === 1 ? 'lote vence' : 'lotes vencen'} en 7 días` : null, vencidos ? `${vencidos} ${vencidos === 1 ? 'lote vencido' : 'lotes vencidos'} por dar de baja` : null].filter(Boolean);
