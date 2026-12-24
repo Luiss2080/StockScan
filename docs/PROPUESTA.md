@@ -38,48 +38,48 @@
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 3 días.
 
-- [ ] Dado que uso la app, cuando escaneo un producto, entonces se abre su ficha o el alta con el código cargado.
-- [ ] Caso borde: Sin permiso de cámara se puede escribir el código.
+- [x] Dado que uso la app, cuando escaneo un producto, entonces se abre su ficha o el alta con el código cargado.
+- [x] Caso borde: Sin permiso de cámara se puede escribir el código.
 
 ### HU-02 — Lotes con fecha de vencimiento
 **Como** dueño o encargado **quiero** lotes con fecha de vencimiento **para** controlar cada ingreso por separado.
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 3 días.
 
-- [ ] Dado que uso la app, cuando cargo una entrada con vencimiento, entonces se crea un lote con su cantidad.
-- [ ] Caso borde: Las ventas descuentan primero del lote que vence antes.
+- [x] Dado que uso la app, cuando cargo una entrada con vencimiento, entonces se crea un lote con su cantidad.
+- [x] Caso borde: Las ventas descuentan primero del lote que vence antes.
 
 ### HU-03 — Alertas por días restantes
 **Como** dueño o encargado **quiero** alertas por días restantes **para** actuar antes de perder mercadería.
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 3 días.
 
-- [ ] Dado que uso la app, cuando abro Alertas, entonces veo lotes que vencen en 30, 15 y 7 días.
-- [ ] Caso borde: Un lote sin existencias no alerta.
+- [x] Dado que uso la app, cuando abro Alertas, entonces veo lotes que vencen en 30, 15 y 7 días.
+- [x] Caso borde: Un lote sin existencias no alerta.
 
 ### HU-04 — Lista sin rotación
 **Como** dueño o encargado **quiero** lista sin rotación **para** detectar plata inmovilizada.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 2 días.
 
-- [ ] Dado que uso la app, cuando elijo un período, entonces veo productos sin ventas y su costo.
-- [ ] Caso borde: Un producto recién cargado no cuenta como sin rotación.
+- [x] Dado que uso la app, cuando elijo un período, entonces veo productos sin ventas y su costo.
+- [x] Caso borde: Un producto recién cargado no cuenta como sin rotación.
 
 ### HU-05 — Sugerencia de oferta
 **Como** dueño o encargado **quiero** sugerencia de oferta **para** vender antes del vencimiento.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 2 días.
 
-- [ ] Dado que uso la app, cuando abro un lote en alerta, entonces se propone un descuento según los días restantes.
-- [ ] Caso borde: El precio sugerido no baja del costo sin advertirlo.
+- [x] Dado que uso la app, cuando abro un lote en alerta, entonces se propone un descuento según los días restantes.
+- [x] Caso borde: El precio sugerido no baja del costo sin advertirlo.
 
 ### HU-06 — Reporte de pérdidas evitadas
 **Como** dueño o encargado **quiero** reporte de pérdidas evitadas **para** demostrar que la app paga su costo.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 3 días.
 
-- [ ] Dado que uso la app, cuando abro el reporte mensual, entonces veo lo vendido de lotes en alerta y lo perdido.
-- [ ] Caso borde: Una venta anterior a la alerta no cuenta.
+- [x] Dado que uso la app, cuando abro el reporte mensual, entonces veo lo vendido de lotes en alerta y lo perdido.
+- [x] Caso borde: Una venta anterior a la alerta no cuenta.
 
 ## 5. Pantallas
 | Historia | Pantalla |
@@ -92,7 +92,7 @@
 | HU-06 | Reporte con exportación CSV |
 
 ## 6. Datos sugeridos
-Se agregan como migraciones nuevas sobre `src/db/schema.ts`; revisá las tablas existentes antes de crear otra con el mismo nombre.
+Se agregan como migraciones nuevas sobre `src/db/schema.ts`; revisa las tablas existentes antes de crear otra con el mismo nombre.
 
 | Historia | Tablas y campos |
 |---|---|
@@ -125,5 +125,5 @@ Guardar solo los datos necesarios, pedir consentimiento antes de usar datos de t
 
 ## 11. Criterios para lanzar
 - [ ] Todas las historias aceptadas.
-- [ ] Respaldo y restauración probados.
+- [x] Respaldo y restauración probados.
 - [ ] Piloto de dos semanas sin errores que impidan trabajar.

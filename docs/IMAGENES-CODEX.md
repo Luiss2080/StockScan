@@ -173,12 +173,12 @@ Objeto 3D redondeado tipo ícono, iluminación suave, una sola pieza, sin etique
 | `categorias/otros.png` | Otros | `Una caja de cartón cerrada con cinta turquesa.` |
 
 ## 12. Lista de control antes del commit
-- [ ] Sin texto, letras, números ni marcas (revisar envases y carteles).
-- [ ] Códigos de barras genéricos sin números.
-- [ ] Transparencia real donde se pidió; esquinas negras rellenadas.
-- [ ] Tamaño final exacto y menos de 500 KB.
-- [ ] Turquesa como color dominante.
-- [ ] Guardada en su subcarpeta y registrada en `src/ui/imagenes.ts`.
+- [x] Sin texto, letras, números ni marcas (revisar envases y carteles).
+- [x] Códigos de barras genéricos sin números.
+- [x] Transparencia real donde se pidió; esquinas negras rellenadas.
+- [x] Tamaño final exacto y menos de 500 KB.
+- [x] Turquesa como color dominante.
+- [x] Guardada en su subcarpeta y registrada en `src/ui/imagenes.ts`.
 
 ## 13. Inventario
 | Archivo | Estado |

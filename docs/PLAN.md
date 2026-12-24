@@ -13,17 +13,17 @@ Alertas de vencimiento y productos sin rotación, con sugerencia de oferta.
 
 ## Fase 1. Completar la base
 - [ ] Probar la base en un teléfono
-- [ ] Editar y borrar registros
+- [x] Editar y borrar registros
 
 ## Fase 2. Núcleo de la propuesta
-- [ ] Escaneo de código de barras
-- [ ] Lotes con fecha de vencimiento
-- [ ] Alertas por días restantes
+- [x] Escaneo de código de barras
+- [x] Lotes con fecha de vencimiento
+- [x] Alertas por días restantes
 
 ## Fase 3. Diferenciador
-- [ ] Lista sin rotación
-- [ ] Sugerencia de oferta
-- [ ] Reporte de pérdidas evitadas
+- [x] Lista sin rotación
+- [x] Sugerencia de oferta
+- [x] Reporte de pérdidas evitadas
 
 ## Fase 4. Piloto y lanzamiento
 - [ ] Piloto con 1 a 3 clientes

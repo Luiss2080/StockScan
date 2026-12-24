@@ -64,7 +64,7 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «Sin permiso de cámara se puede escribir el código.» |
 
 ### HU-02 Lotes con fecha de vencimiento — `app/lotes-fecha-vencimiento.tsx`
@@ -92,7 +92,7 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «Las ventas descuentan primero del lote que vence antes.» |
 
 ### HU-03 Alertas por días restantes — `app/alertas-dias-restantes.tsx`
@@ -120,7 +120,7 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «Un lote sin existencias no alerta.» |
 
 ### HU-04 Lista sin rotación — `app/lista-sin-rotacion.tsx`
@@ -148,7 +148,7 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «Un producto recién cargado no cuenta como sin rotación.» |
 
 ### HU-05 Sugerencia de oferta — `app/sugerencia-oferta.tsx`
@@ -176,7 +176,7 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «El precio sugerido no baja del costo sin advertirlo.» |
 
 ### HU-06 Reporte de pérdidas evitadas — `app/reporte-perdidas-evitadas.tsx`
@@ -204,6 +204,6 @@ Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como secc
 | Cargando | Indicador sin bloquear el botón volver |
 | Vacío | Explicación corta y botón para empezar |
 | Éxito | «Guardado correctamente.» |
-| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Error | «No se pudo guardar. Intenta de nuevo.» |
 | Regla incumplida | «Una venta anterior a la alerta no cuenta.» |
 
