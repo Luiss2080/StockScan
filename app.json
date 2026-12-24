@@ -3,19 +3,60 @@
     "name": "StockScan",
     "slug": "stockscan",
     "scheme": "stockscan",
-    "version": "0.1.0",
-    "orientation": "portrait",
+    "version": "1.0.0",
+    "orientation": "default",
+    "icon": "./assets/images/marca/icon.png",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
-      "supportsTablet": false,
+      "supportsTablet": true,
       "bundleIdentifier": "com.luiss2080.stockscan"
     },
     "android": {
-      "package": "com.luiss2080.stockscan"
+      "package": "com.luiss2080.stockscan",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/marca/adaptive-icon.png",
+        "backgroundColor": "#0F766E"
+      },
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.VIBRATE",
+        "android.permission.POST_NOTIFICATIONS"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/images/marca/favicon.png"
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/marca/splash.png",
+          "resizeMode": "cover",
+          "backgroundColor": "#14B8A6"
+        }
+      ],
+      "expo-font",
+      "expo-sqlite",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "StockScan usa la cámara para leer el código de barras de tus productos.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "barcodeScannerEnabled": true
+        }
+      ],
+      "expo-audio",
+      [
+        "expo-notifications",
+        {
+          "color": "#0F766E"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
