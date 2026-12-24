@@ -66,6 +66,7 @@ export default function Estadisticas() {
               <TituloSeccion titulo="Ventas por día" subtitulo={`Últimos ${dias} días`} />
               <BarrasDobles
                 datos={datos.serie.map((d) => ({ etiqueta: dias <= 14 ? inicialDia(d.dia) : d.dia.slice(8), a: 0, b: d.total, resaltada: d.dia === hoy }))}
+                colorA="transparent"
                 colorB={pal.acento}
                 describir={(d) => `${d.etiqueta}: ${bs(d.b)}`}
               />
