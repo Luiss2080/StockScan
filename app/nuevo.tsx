@@ -7,7 +7,7 @@ import { View } from 'react-native';
 import { useSesion } from '../src/auth';
 import { CamposLote, LOTE_VACIO } from '../src/components/lotes/CamposLote';
 import { Text } from '../src/components/Texto';
-import { Aparece, BotonDegradado, Campo, Cargando, Chips, EncabezadoApp, Hoja, Interruptor, Pantalla, Pulsa, TituloSeccion, useDialogos } from '../src/components/ui';
+import { Aparece, Aviso, BotonDegradado, Campo, Cargando, Chips, EncabezadoApp, Hoja, Interruptor, Pantalla, Pulsa, TituloSeccion, useDialogos } from '../src/components/ui';
 import { registrarEntrada } from '../src/db/lotes';
 import { actualizarProducto, crearProducto, MENSAJE_CODIGO_REPETIDO, obtenerProducto, siguienteCodigoInterno } from '../src/db/productos';
 import { bs, hoyISO } from '../src/lib/format';
@@ -22,7 +22,7 @@ const texto = (n: number) => String(n).replace('.', ',');
 export default function Nuevo() {
   const db = useSQLiteContext();
   const pal = usePaleta();
-  const { usuario } = useSesion();
+  const { usuario, puede } = useSesion();
   const { avisar, toast } = useDialogos();
   const params = useLocalSearchParams<{ id?: string; codigo?: string }>();
   const id = params.id ? Number(params.id) : null;
@@ -46,6 +46,12 @@ export default function Nuevo() {
     if (params.codigo) setForm((f) => (f ? { ...f, codigo: params.codigo ?? f.codigo } : f));
   }, [params.codigo]);
 
+  if (!puede(id ? 'editar_producto' : 'alta_producto'))
+    return (
+      <Pantalla encabezado={<EncabezadoApp titulo="Producto" onAtras={() => router.back()} />}>
+        <Aviso titulo="Esta acción es del dueño" mensaje="Pídele al dueño del negocio que haga el cambio." icono="lock-closed" />
+      </Pantalla>
+    );
   if (!form) return <Pantalla encabezado={<EncabezadoApp titulo="Editar producto" onAtras={() => router.back()} />}><Cargando filas={3} /></Pantalla>;
   const poner = (c: Partial<FormProducto>) => {
     setForm({ ...form, ...c });
