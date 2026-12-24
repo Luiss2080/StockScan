@@ -70,7 +70,7 @@ Estados: **hecho** (ya estaba), **hecho ahora** (construido en esta entrega), **
 | SPEC 7 | Base vacía, repetidos, permisos, cambio de zona | hecho ahora | cuenta `carla` vacía, `MENSAJE_CODIGO_REPETIDO`, RP-01, `marcaLocal` |
 | SPEC 8 | Sin conexión, español, 44 pt, datos borrables | hecho ahora | SQLite local, `min-h-[44px]`, «Borrar datos personales» en Respaldo |
 | SPEC 8 | Listas con 1.000 registros | hecho ahora | listas por tandas con «Ver más» (`VerMas`); sin medir en teléfono |
-| PRUEBAS | Unitarias de reglas | hecho ahora | 30 pruebas: `npm test` |
+| PRUEBAS | Unitarias de reglas | hecho ahora | 43 pruebas en 8 suites: `npm test` |
 | PRUEBAS | Actualizar sin perder datos | hecho ahora | migración v2 conserva el stock como lote |
 | PRUEBAS | Denegar permisos en un teléfono | imposible sin teléfono | Alternativas programadas (manual, aviso sin permiso de notificaciones) |
 | PANTALLAS | Las 6 pantallas de la propuesta con sus estados | hecho ahora | rutas de la tabla de `docs/PLAN-CRUCEPASS.md` |
@@ -79,6 +79,6 @@ Estados: **hecho** (ya estaba), **hecho ahora** (construido en esta entrega), **
 
 ## Verificación final
 - `npx tsc --noEmit`: 0 errores.
-- `npx expo lint`: ver el resultado en el informe final.
-- `npm test`: todas las pruebas en verde.
+- `npx expo lint`: 0 errores (los 8 de la primera pasada se corrigieron).
+- `npm test`: 8 suites, 43 pruebas en verde.
 - Ningún archivo de `app/` o `src/` pasa de 300 líneas (sin contar pruebas). Sin emojis en el código.
