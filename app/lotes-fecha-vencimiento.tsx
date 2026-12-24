@@ -1,12 +1,12 @@
 import { router, useFocusEffect } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { View } from 'react-native';
 
 import { useSesion } from '../src/auth';
 import { FilaLote } from '../src/components/lotes/FilaLote';
 import { HojaBaja } from '../src/components/lotes/Hojas';
-import { Aparece, Aviso, BotonRedondo, Buscador, Cargando, Chips, EncabezadoApp, Hoja, Pantalla, Separador, VerMas, useDialogos } from '../src/components/ui';
+import { Aparece, Aviso, BotonRedondo, Buscador, Cargando, Chips, EncabezadoApp, Hoja, Pantalla, Separador, useAlCambiar, VerMas, useDialogos } from '../src/components/ui';
 import { listarLotes, type EstadoLote, type LoteConProducto } from '../src/db/lotes';
 import { leerDiasAlerta } from '../src/db/reglas';
 import { hoyISO } from '../src/lib/format';
@@ -45,7 +45,7 @@ export default function Lotes() {
       void cargar();
     }, [cargar]),
   );
-  useEffect(() => setMostrar(TANDA), [estado, busqueda]);
+  useAlCambiar(`${estado}|${busqueda}`, () => setMostrar(TANDA));
 
   function acciones(l: LoteConProducto) {
     const vencido = !!l.vence && l.vence < hoyISO();

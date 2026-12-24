@@ -1,6 +1,6 @@
 /** Hojas inferiores de lotes: entrada de mercadería (HU-02) y baja (HU-06). */
 import { useSQLiteContext } from 'expo-sqlite';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { View } from 'react-native';
 
 import { useSesion } from '../../auth';
@@ -8,7 +8,7 @@ import { registrarBaja, registrarEntrada, type Lote } from '../../db/lotes';
 import { bs, hoyISO, numero } from '../../lib/format';
 import { aNumero, MOTIVOS_BAJA, NOMBRE_MOTIVO, validarLote, type ErroresLote, type FormLote } from '../../lib/producto';
 import { Text } from '../Texto';
-import { BotonDegradado, Campo, Chips, HojaApp, useDialogos } from '../ui';
+import { BotonDegradado, Campo, Chips, HojaApp, useAlCambiar, useDialogos } from '../ui';
 import { CamposLote, LOTE_VACIO } from './CamposLote';
 
 type Entrada = { visible: boolean; productoId: number; nombre: string; costo: number; onCerrar: () => void; onListo: () => void };
@@ -21,12 +21,12 @@ export function HojaEntrada({ visible, productoId, nombre, costo, onCerrar, onLi
   const [errores, setErrores] = useState<ErroresLote>({});
   const [guardando, setGuardando] = useState(false);
 
-  useEffect(() => {
+  useAlCambiar(`${visible}|${costo}`, () => {
     if (visible) {
       setForm({ ...LOTE_VACIO, costo: String(costo).replace('.', ',') });
       setErrores({});
     }
-  }, [visible, costo]);
+  });
 
   async function guardar() {
     const r = validarLote(form, hoyISO());
@@ -63,13 +63,13 @@ export function HojaBaja({ lote, onCerrar, onListo }: Baja) {
   const [motivo, setMotivo] = useState<string>('vencido');
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
+  useAlCambiar(lote ? `${lote.id}|${lote.cantidad}` : '', () => {
     if (lote) {
       setCantidad(String(lote.cantidad));
       setMotivo(lote.vence && lote.vence < hoyISO() ? 'vencido' : 'danado');
       setError(null);
     }
-  }, [lote]);
+  });
 
   async function guardar() {
     if (!lote) return;

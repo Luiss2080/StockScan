@@ -7,7 +7,7 @@ import { View } from 'react-native';
 import { useSesion } from '../src/auth';
 import { CamposLote, LOTE_VACIO } from '../src/components/lotes/CamposLote';
 import { Text } from '../src/components/Texto';
-import { Aparece, Aviso, BotonDegradado, Campo, Cargando, Chips, EncabezadoApp, Hoja, Interruptor, Pantalla, Pulsa, TituloSeccion, useDialogos } from '../src/components/ui';
+import { Aparece, Aviso, useAlCambiar, BotonDegradado, Campo, Cargando, Chips, EncabezadoApp, Hoja, Interruptor, Pantalla, Pulsa, TituloSeccion, useDialogos } from '../src/components/ui';
 import { registrarEntrada } from '../src/db/lotes';
 import { actualizarProducto, crearProducto, MENSAJE_CODIGO_REPETIDO, obtenerProducto, siguienteCodigoInterno } from '../src/db/productos';
 import { bs, hoyISO } from '../src/lib/format';
@@ -42,9 +42,9 @@ export default function Nuevo() {
   }, [db, id]);
 
   // Vuelve del escáner con el código leído.
-  useEffect(() => {
+  useAlCambiar(params.codigo ?? '', () => {
     if (params.codigo) setForm((f) => (f ? { ...f, codigo: params.codigo ?? f.codigo } : f));
-  }, [params.codigo]);
+  });
 
   if (!puede(id ? 'editar_producto' : 'alta_producto'))
     return (

@@ -1,6 +1,6 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { Image, View } from 'react-native';
 
 import { useSesion } from '../../src/auth';
@@ -32,7 +32,7 @@ export default function Detalle() {
   const params = useLocalSearchParams<{ id: string; accion?: string }>();
   const id = Number(params.id);
   const [datos, setDatos] = useState<Datos | null | undefined>(undefined);
-  const [entrada, setEntrada] = useState(false);
+  const [entrada, setEntrada] = useState(() => params.accion === 'entrada' && puede('cargar_entrada'));
   const [baja, setBaja] = useState<Lote | null>(null);
 
   const cargar = useCallback(async () => {
@@ -47,9 +47,6 @@ export default function Detalle() {
       void cargar();
     }, [cargar]),
   );
-  useEffect(() => {
-    if (params.accion === 'entrada' && puede('cargar_entrada')) setEntrada(true);
-  }, [params.accion, puede]);
 
   const acciones = useAccionesProducto(cargar, () => router.back());
   const volver = () => (router.canGoBack() ? router.back() : router.replace('/productos'));

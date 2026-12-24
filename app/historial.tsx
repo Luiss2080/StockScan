@@ -1,11 +1,11 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { RefreshControl, View } from 'react-native';
 
 import { FilaMovimiento } from '../src/components/producto/FilaMovimiento';
 import { Text } from '../src/components/Texto';
-import { Aparece, Aviso, BotonRedondo, Buscador, Cargando, Chips, EncabezadoApp, Hoja, Pantalla, Separador, VerMas } from '../src/components/ui';
+import { Aparece, Aviso, BotonRedondo, Buscador, Cargando, Chips, EncabezadoApp, Hoja, Pantalla, Separador, useAlCambiar, VerMas } from '../src/components/ui';
 import { obtenerProducto } from '../src/db/productos';
 import { listarMovimientos, type Movimiento, type TipoMovimiento } from '../src/db/reportes';
 import { tituloDia } from '../src/lib/fechas';
@@ -39,7 +39,7 @@ export default function Historial() {
       void cargar();
     }, [cargar]),
   );
-  useEffect(() => setMostrar(TANDA), [tipo, busqueda]);
+  useAlCambiar(`${tipo}|${busqueda}`, () => setMostrar(TANDA));
 
   const grupos = useMemo(() => {
     const salida: { dia: string; filas: Movimiento[] }[] = [];

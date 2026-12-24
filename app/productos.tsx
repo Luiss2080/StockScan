@@ -1,12 +1,12 @@
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useSQLiteContext } from 'expo-sqlite';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { View } from 'react-native';
 
 import { useSesion } from '../src/auth';
 import { FilaProducto } from '../src/components/producto/FilaProducto';
 import { useAccionesProducto } from '../src/components/producto/useAccionesProducto';
-import { Aparece, Aviso, BotonRedondo, Buscador, Cargando, Chips, EncabezadoApp, Hoja, Pantalla, Separador, VerMas, useDialogos } from '../src/components/ui';
+import { Aparece, Aviso, BotonRedondo, Buscador, Cargando, Chips, EncabezadoApp, Hoja, Pantalla, Separador, useAlCambiar, VerMas, useDialogos } from '../src/components/ui';
 import { contarPorCategoria, listarProductos, type Filtro, type Orden, type Producto } from '../src/db/productos';
 import { leerDiasAlerta } from '../src/db/reglas';
 import { CATEGORIAS, NOMBRE_CATEGORIA } from '../src/lib/producto';
@@ -58,7 +58,7 @@ export default function Productos() {
       void cargar();
     }, [cargar]),
   );
-  useEffect(() => setMostrar(TANDA), [busqueda, filtro, categoria, orden]);
+  useAlCambiar(`${busqueda}|${filtro}|${categoria}|${orden}`, () => setMostrar(TANDA));
 
   const elegirOrden = () =>
     opciones(
