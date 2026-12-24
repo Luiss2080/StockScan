@@ -183,10 +183,10 @@ Objeto 3D redondeado tipo ícono, iluminación suave, una sola pieza, sin etique
 ## 13. Inventario
 | Archivo | Estado |
 |---|---|
-| marca/icon.png, adaptive-icon.png, splash.png, favicon.png, informe-marca.png | pendiente |
-| cabeceras/cabecera-login.png, pie-login.png, cabecera-inicio.png | pendiente |
-| decor/card-curve.png | pendiente |
-| bienvenida/* (3) | pendiente |
-| ilustraciones/* (6) | pendiente |
-| vacios/* (9) | pendiente |
-| categorias/* (8) | pendiente |
+| marca/icon.png, adaptive-icon.png, splash.png, favicon.png, informe-marca.png | generada con Codex, revisada y en uso |
+| cabeceras/cabecera-login.png, pie-login.png, cabecera-inicio.png | generada con Codex, revisada y en uso |
+| decor/card-curve.png | generada con Codex, revisada y en uso |
+| bienvenida/* (3) | generada con Codex, revisada y en uso |
+| ilustraciones/* (6) | generada con Codex, revisada y en uso |
+| vacios/* (9) | generada con Codex, revisada y en uso |
+| categorias/* (8) | generada con Codex, revisada y en uso |
