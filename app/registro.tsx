@@ -38,7 +38,7 @@ export default function Registro() {
         <Aparece>
           <Hoja relleno={espacios.xl} className="gap-l">
             <Image source={imagenes.bienvenida.escanear} style={{ width: '100%', height: 150 }} resizeMode="contain" accessibilityIgnoresInvertColors />
-            <TituloSeccion titulo="Tus datos" subtitulo="Después puedes crear cuentas para tus porteros" />
+            <TituloSeccion titulo="Tus datos" subtitulo="Después puedes crear cuentas para tus encargados" />
             <View className={fila}>
               <View className={celda}>
                 <Campo etiqueta="Tu nombre" icono="person" placeholder="Ej.: Valeria Suárez" value={nombre} onChangeText={setNombre} error={errores.nombre} autoCapitalize="words" />
