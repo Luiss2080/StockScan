@@ -82,3 +82,18 @@ Estados: **hecho** (ya estaba), **hecho ahora** (construido en esta entrega), **
 - `npx expo lint`: 0 errores (los 8 de la primera pasada se corrigieron).
 - `npm test`: 8 suites, 43 pruebas en verde.
 - Ningún archivo de `app/` o `src/` pasa de 300 líneas (sin contar pruebas). Sin emojis en el código.
+
+## Revisión final BRIEF7
+
+Recorrido de la exportación web (puerto 8101) con las tres cuentas (Rosa dueña, Diego encargado, Carla vacía), en celular
+412×915 y tablet 820×1180, claro y oscuro, comparado con las capturas de CrucePass. Sin errores de consola ni desbordes.
+
+- **Visto bien:** login con cabecera ilustrada, tarjeta, campos con ícono, acceso rápido y redes reales; Inicio con saludo,
+  panel del negocio con contadores animados, accesos rápidos y listas; estados vacíos ilustrados (Carla); el encargado no
+  entra a reglas de oferta ni a equipo; modo oscuro legible en todas las pantallas; marca turquesa sin colores ajenos.
+- **Acciones reales probadas:** alta de producto con primera entrada, edición del nombre, borrado con confirmación y
+  exportación CSV del reporte de pérdidas evitadas (descarga `stockscan-perdidas-AAAA-MM.csv`).
+- **Corregido:** en tablet el séptimo acceso rápido («Caja») quedaba solo en una segunda fila; ahora los siete caben en una.
+- **Corregido:** al guardar un producto con un campo incompleto en la sección de la primera entrada (fuera de la vista) no
+  pasaba nada visible; ahora sale un aviso que dice qué revisar.
+- **Resultado:** `tsc --noEmit` sin errores y `npm test` 43 de 43.
