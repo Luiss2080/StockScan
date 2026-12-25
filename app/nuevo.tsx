@@ -67,7 +67,10 @@ export default function Nuevo() {
     const rl = !id && conEntrada ? validarLote({ ...lote, costo: lote.costo || form.costo }, hoyISO()) : null;
     setErrores(r.ok ? {} : r.errores);
     setErroresLote(rl && !rl.ok ? rl.errores : {});
-    if (!r.ok || (rl && !rl.ok)) return;
+    if (!r.ok || (rl && !rl.ok)) {
+      toast({ texto: !r.ok ? 'Revisa los campos marcados en rojo.' : 'Completa la primera entrada o desactívala.', icono: 'alert-circle' });
+      return;
+    }
     setGuardando(true);
     try {
       if (id) {
